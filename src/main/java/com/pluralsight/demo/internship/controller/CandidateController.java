@@ -48,8 +48,12 @@ public class CandidateController {
     public ResponseEntity<Candidate> updateCandidate(
             @PathVariable Long id,
             @RequestBody Candidate candidate) {
-        Candidate updated = candidateService.updateCandidate(id, candidate);
-        return ResponseEntity.ok(updated);
+        try {
+            Candidate updated = candidateService.updateCandidate(id, candidate);
+            return ResponseEntity.ok(updated);
+        } catch (DuplicateEmailException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
     }
 
     @DeleteMapping("/{id}")
