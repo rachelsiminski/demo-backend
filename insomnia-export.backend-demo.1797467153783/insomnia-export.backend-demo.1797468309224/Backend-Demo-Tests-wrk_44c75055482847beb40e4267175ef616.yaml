@@ -159,6 +159,53 @@ collection:
         send: true
         store: true
       rebuildPath: true
+  - url: http://localhost:8080/api/candidates/4
+    name: Put Candidate Duplicate Jan's Email
+    meta:
+      id: req_b35f207c0af84a418c551c4790099650
+      created: 1797467627631
+      modified: 1797467639071
+      isPrivate: false
+      description: ""
+      sortKey: -1797369852190.375
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        		"name": "Rachel Marie",
+        		"email": "jan@example.com",
+        		"fieldOfStudy": "Computer Science"
+        	}
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates/4
+    name: Delete my candidate
+    meta:
+      id: req_cd3c97df8f2f423d9cd5d594ef8a4125
+      created: 1797468175644
+      modified: 1797468272538
+      isPrivate: false
+      description: ""
+      sortKey: -1797369852040.375
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
 cookieJar:
   name: Default Jar
   meta:
