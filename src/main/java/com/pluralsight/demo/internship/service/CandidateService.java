@@ -1,5 +1,6 @@
 package com.pluralsight.demo.internship.service;
 
+import com.pluralsight.demo.internship.exception.DuplicateEmailException;
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.repository.CandidateRepository;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,13 @@ public class CandidateService {
     }
 
     public Candidate createCandidate(Candidate candidate) {
+        if (candidateRepository.existsByEmailIgnoreCase(candidate.getEmail())) {
+            throw new DuplicateEmailException(candidate.getEmail());
+        }
+        // Apply auto-publish config
+//        if (autoPublish) {
+//            candidate.setPublished(true);
+//        }
         return candidateRepository.save(candidate);
     }
 
