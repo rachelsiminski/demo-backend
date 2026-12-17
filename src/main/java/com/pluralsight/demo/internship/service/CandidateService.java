@@ -26,14 +26,14 @@ public class CandidateService {
                 .orElseThrow(() -> new RuntimeException("Candidate not found with id: " + id));
     }
 
+    public List<Candidate> searchByName(String name) {
+        return candidateRepository.findByNameContainingIgnoreCase(name);
+    }
+
     public Candidate createCandidate(Candidate candidate) {
         if (candidateRepository.existsByEmailIgnoreCase(candidate.getEmail())) {
             throw new DuplicateEmailException(candidate.getEmail());
         }
-        // Apply auto-publish config
-//        if (autoPublish) {
-//            candidate.setPublished(true);
-//        }
         return candidateRepository.save(candidate);
     }
 

@@ -33,6 +33,12 @@ public class CandidateController {
         return ResponseEntity.ok(candidate);
     }
 
+    @GetMapping("/search/name/{name}")
+    public ResponseEntity<List<Candidate>> searchByCandidateName(@PathVariable String name) {
+        List<Candidate> results = candidateService.searchByName(name);
+        return ResponseEntity.ok(results);
+    }
+
     @PostMapping
     public ResponseEntity<Candidate> createCandidate(@RequestBody Candidate candidate) {
         // Same flaw: returns 200 instead of 201
