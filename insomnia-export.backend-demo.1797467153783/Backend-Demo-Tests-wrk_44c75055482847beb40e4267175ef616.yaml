@@ -1,0 +1,174 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Backend Demo Tests
+meta:
+  id: wrk_44c75055482847beb40e4267175ef616
+  created: 1797466866591
+  modified: 1797466866591
+  description: ""
+collection:
+  - url: http://localhost:8080/api/candidates
+    name: Get 3 Candidates
+    meta:
+      id: req_b3a969f9f30a4b60a0e45bc58e87426d
+      created: 1797466872456
+      modified: 1797466900830
+      isPrivate: false
+      description: ""
+      sortKey: -1797466872456
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates
+    name: Post New Candidate
+    meta:
+      id: req_878ab36386b24d389edcc03b98187170
+      created: 1797466932252
+      modified: 1797466999087
+      isPrivate: false
+      description: ""
+      sortKey: -1797415128341
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        		"name": "Rachel Marie",
+        		"email": "rm@example.com",
+        		"fieldOfStudy": "Computer Science"
+        	}
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates
+    name: Post New Candidate 409 Duplicate
+    meta:
+      id: req_f617f17dc7d6478195b8a3ab0e802dda
+      created: 1797467021234
+      modified: 1797467052105
+      isPrivate: false
+      description: ""
+      sortKey: -1797389256283.5
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        		"name": "Rachel Marie",
+        		"email": "rm@example.com",
+        		"fieldOfStudy": "Computer Science"
+        	}
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates
+    name: Post New Candidate 409 Duplicate Caps
+    meta:
+      id: req_91a3ef533b614608b48d3192724bf630
+      created: 1797467071881
+      modified: 1797467082639
+      isPrivate: false
+      description: ""
+      sortKey: -1797376320254.75
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        		"name": "Rachel Marie",
+        		"email": "RM@EXAMPLE.COM",
+        		"fieldOfStudy": "Computer Science"
+        	}
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates
+    name: Post New Candidate 409 Duplicate Jan's Email
+    meta:
+      id: req_eae721f99a1a4110b6c7adede167b5cc
+      created: 1797467105756
+      modified: 1797467113742
+      isPrivate: false
+      description: ""
+      sortKey: -1797369852240.375
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        		"name": "Rachel Marie",
+        		"email": "jan@example.com",
+        		"fieldOfStudy": "Computer Science"
+        	}
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates
+    name: Get 4 Candidates
+    meta:
+      id: req_f8c38f4a99064e72a582a554832346f6
+      created: 1797467126100
+      modified: 1797467130868
+      isPrivate: false
+      description: ""
+      sortKey: -1797369852140.375
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_577f77b8ff429d8116d443de41b89ea470a897a2
+    created: 1797466866601
+    modified: 1797466866601
+environments:
+  name: Base Environment
+  meta:
+    id: env_577f77b8ff429d8116d443de41b89ea470a897a2
+    created: 1797466866595
+    modified: 1797466866595
+    isPrivate: false
