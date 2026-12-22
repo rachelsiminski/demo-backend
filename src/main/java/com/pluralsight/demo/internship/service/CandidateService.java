@@ -39,12 +39,14 @@ public class CandidateService {
 
     public Candidate updateCandidate(Long id, Candidate updatedCandidate) {
         Candidate existing = getCandidateById(id);
-        existing.setName(updatedCandidate.getName());
-        if (candidateRepository.existsByEmailIgnoreCase(updatedCandidate.getEmail())) {
-            throw  new DuplicateEmailException(updatedCandidate.getEmail());
-        } else {
-            existing.setEmail(updatedCandidate.getEmail());
+
+        if (!existing.getEmail().equalsIgnoreCase(updatedCandidate.getEmail())
+                && candidateRepository.existsByEmailIgnoreCase(updatedCandidate.getEmail())) {
+            throw new DuplicateEmailException(updatedCandidate.getEmail());
         }
+
+        existing.setName(updatedCandidate.getName());
+        existing.setEmail(updatedCandidate.getEmail());
         existing.setFieldOfStudy(updatedCandidate.getFieldOfStudy());
         return candidateRepository.save(existing);
     }
